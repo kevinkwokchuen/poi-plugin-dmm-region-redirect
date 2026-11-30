@@ -1,7 +1,7 @@
 {
   "name": "poi-plugin-dmm-region-redirect",
   "version": "1.0.1",
-  "description": "Automatically redirects the DMM region-unavailable page to the KanColle game URL in Poi's embedded webview.",
+  "description": "Automatically redirects the DMM region-lock page to KanColle game page post login.",
   "main": "index.js",
   "keywords": [
     "poi",
@@ -10,7 +10,10 @@
     "dmm",
     "redirect"
   ],
-  "author": "kevinkwokchuen",
+  "author": {
+    "name": "JKessvinJ",
+    "url": "https://github.com/kevinkwokchuen"
+  },
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -27,7 +30,7 @@
   ],
   "poiPlugin": {
     "title": "DMM Region Redirect",
-    "description": "Automatically redirects the DMM region-unavailable page.",
+    "description": "Automatically redirects DMM region-lock page post login.",
     "icon": "fa/external-link",
     "priority": 100,
     "apiVer": {
