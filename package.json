@@ -1,0 +1,32 @@
+"license": "MIT",
+"repository": {
+  "type": "git",
+  "url": "git+https://github.com/kevinkwokchuen/poi-plugin-dmm-region-redirect.git"
+},
+"homepage": "https://github.com/kevinkwokchuen/poi-plugin-dmm-region-redirect#readme",
+"bugs": {
+  "url": "https://github.com/kevinkwokchuen/poi-plugin-dmm-region-redirect/issues"
+}
+
+{
+  "name": "poi-plugin-dmm-region-redirect",
+  "version": "1.0.1",
+  "description": "Redirect DMM region-unavailable page to KanColle only in Poi embedded game webviews.",
+  "main": "index.js",
+  "license": "MIT",
+  "keywords": [
+    "poi",
+    "kancolle",
+    "dmm",
+    "redirect"
+  ],
+  "poiPlugin": {
+    "title": "DMM Region Redirect",
+    "description": "Redirects DMM's region-unavailable page to KanColle in Poi's embedded game view only.",
+    "priority": 10,
+    "icon": "external-link",
+    "apiVer": {
+      "8.1.0-beta.4": "1.0.1"
+    }
+  }
+}
