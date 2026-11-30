@@ -1,6 +1,6 @@
 {
   "name": "poi-plugin-dmm-region-redirect",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Automatically redirects the DMM region-lock page to KanColle game page post login.",
   "main": "index.js",
   "keywords": [
