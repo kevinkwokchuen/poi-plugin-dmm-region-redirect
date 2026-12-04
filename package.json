@@ -1,7 +1,7 @@
 {
   "name": "poi-plugin-dmm-region-redirect",
-  "version": "1.0.2",
-  "description": "Automatically redirects the DMM region-lock page to KanColle game page post login.",
+  "version": "1.1.0",
+  "description": "Destination-aware recovery from DMM region-lock navigation in poi's main game webview.",
   "main": "index.js",
   "keywords": [
     "poi",
@@ -25,12 +25,18 @@
   },
   "files": [
     "index.js",
+    "lib/",
+    "assets/i18n/",
     "README.md",
+    "CHANGELOG.md",
     "LICENSE"
   ],
+  "scripts": {
+    "test": "node --test"
+  },
   "poiPlugin": {
     "title": "DMM Region Redirect",
-    "description": "Automatically redirects DMM region-lock page post login.",
+    "description": "Retries the validated DMM destination once after regional denial.",
     "icon": "fa/external-link",
     "priority": 100,
     "apiVer": {
