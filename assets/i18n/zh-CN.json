@@ -1,0 +1,4 @@
+{
+  "DMM Region Redirect": "DMM 重定向",
+  "Retries the validated DMM destination after regional denial": "遇到 DMM 地区限制页面时，尝试重新访问已验证的目标页面。"
+}
