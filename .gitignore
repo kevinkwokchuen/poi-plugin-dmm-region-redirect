@@ -1,8 +1,14 @@
+# Local dependencies and generated packages
 node_modules/
 *.tgz
-*.zip
-*.log
-*.bak
-.env
-.DS_Store
-Thumbs.db
+npm-debug.log*
+coverage/
+
+# Internal development records (keep outside the public repository)
+/DEVELOPMENT-HANDOFF.md
+/DEVELOPMENT.md
+/SECURITY-REVIEW.md
+/TEST-RESULTS.txt
+/TESTING.md
+/INTERNAL-NOTES.md
+/internal/
