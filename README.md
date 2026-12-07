@@ -1,38 +1,86 @@
-# DMM Region Redirect for poi — v1.1.1
+# DMM Region Redirect for poi
 
-Maintenance release. Observes DMM navigation in poi's unique main game webview and retries a validated destination once when DMM displays the exact `special.dmm.com/not-available-in-your-region/` denial route. It does not alter access authorization, IP addresses, credentials, cookies, or authentication requests. A retry can still be denied.
+English | [简体中文](README.zh-CN.md)
 
-## Behavior
+A [poi](https://github.com/poooi/poi) plugin that retries the intended DMM destination once when a region-lock page interrupts navigation in the main game webview.
 
-- The v1.1.0 target validator and denial detector are unchanged: recognized DMM game routes and conservative parameter-free HTTPS `dmm.com` service destinations only. No account, transaction, arbitrary external, query-bearing or opaque URL is a retry target.
-- The original explicit DMM login destination format can establish a validated public destination. Any path in the exact HTTPS `accounts.dmm.com/service/login` route family can preserve already eligible navigation context; individual endpoint names, authentication return sequences and opaque token syntax are not prerequisites. A recognizable conflicting or invalid explicit destination cancels old evidence. An opaque page alone cannot create a destination or renew a deadline.
-- The original one-time configured homepage fallback remains bounded by the renderer's first 60 seconds. It requires compatible observed evidence, and optional conflicting history can veto it. History cannot create a new target. A completed public destination ends an explicitly anchored pending flow. The original initial-homepage client-redirect heuristic is retained for cold startup.
-- Recovery waits for the denial document to be ready, then 250 ms for games or 1,000 ms for other services. Existing limits: 60-second ordinary context, 15-minute explicit-login context, 10-second denial initialization window. Startup-only evidence cannot extend its 60-second window. An independently observed explicit login retains only its original login budget.
-- The retry is consumed before `loadURL`. Persistent denial is left alone. Repeated events, login transit and same-document updates do not renew a spent retry. A committed, ready, validated public page can release the block for a genuinely independent flow.
-- Only `webview.kancolle-webview` is monitored. New Window, popups, subframes and other webviews are unaffected. Direct `dmm.co.jp` startup, FANZA endpoints and multi-window expansion remain deferred. No additional runtime dependencies, guest scripts, polling, network interception, cookie writes, credential access or poi core changes.
+The plugin does not change your IP address, regional access authorization, cookies, credentials or authentication requests. Recovery is not guaranteed if DMM continues to deny access.
+
+## Features
+
+- Destination-aware recovery for supported DMM games and services.
+- Cold startup recovery using poi's configured homepage.
+- Retention of validated destinations through DMM login navigation.
+- One automatic retry per eligible navigation flow, with loop protection.
 
 ## Installation
 
-1. Fully exit poi. Back up the installed `%APPDATA%\poi\plugins\node_modules\poi-plugin-dmm-region-redirect` folder outside the plugin directory. Preserve the parent manifest and lockfile.
-2. Extract the v1.1.1 source ZIP and replace only the existing plugin folder with the contained `poi-plugin-dmm-region-redirect` folder (not a nested copy).
-3. Disable any integrated Auto Login redirect or other duplicate redirect service. Confirm poi reports version `1.1.1` on startup. Keep normal poi cookie and Let Me In settings unchanged.
-4. With `https://games.dmm.com/` configured as the homepage, start normally with a session requiring authentication and log in manually. If denial occurs naturally, check for one recovery attempt and the result. Leave persistent denial untouched. Do not force repeated denial or modify cookies for testing.
+Install or update `poi-plugin-dmm-region-redirect` through poi's plugin manager, then enable it. No separate homepage or login configuration is required.
 
-Rollback: close poi and restore the backed-up plugin folder. There is no config or persistent-state migration. The tarball contains the standalone release.
+The plugin name and description are available in English, Simplified Chinese, Traditional Chinese, Japanese and Korean.
 
-## Development and diagnostics
+### DMM Account Manager users
 
-Node.js 22, no runtime dependencies. Run `npm.cmd test` and `npm.cmd pack --dry-run` on Windows. Source ZIP includes simulated webview tests and the existing Windows/macOS/Linux CI workflow. The outstanding unauthenticated cold-start recovery test passed in poi 12.0.1 / Electron 44 on Windows using RC4; v1.1.1 has identical runtime files. Hosted CI remains pending.
+[DMM Account Manager](https://github.com/kevinkwokchuen/poi-plugin-dmm-account-manager) already includes this recovery functionality. If you use DMM Account Manager, you do not need to install the standalone DMM Region Redirect plugin. If you have already installed DMM Region Redirect, uninstall it and restart poi.
 
-For one troubleshooting session, close poi and launch from PowerShell (adjust path if necessary):
+## How it works
+
+The plugin observes top-level navigation in poi's main game webview. When DMM displays `https://special.dmm.com/not-available-in-your-region/`, it checks whether a valid, unexpired destination is available and whether a retry has already been attempted. Persistent denial is left untouched.
+
+Supported destinations include:
+
+- DMM Games (`https://games.dmm.com/`).
+- Public game pages on `play.games.dmm.com` and game-frame routes on `artemis.games.dmm.com`.
+- Other validated HTTPS `dmm.com` service roots and supported public routes without query parameters or fragments.
+
+Account, transaction, opaque authentication and external URLs, as well as URLs containing query parameters or fragments, are not recovery destinations. Direct recovery for `dmm.co.jp` and FANZA is not supported. A recognized login URL may establish an intended public destination; subsequent login navigation can retain it without creating a new retry allowance.
+
+### Recovery limits
+
+| Parameter | Limit |
+| --- | --- |
+| Game destination retry delay | 250 ms |
+| Other service retry delay | 1 second |
+| Ordinary navigation context | 60 seconds |
+| Explicit login context | 15 minutes |
+| Initial startup eligibility | 60 seconds |
+| Denial initialization window | 10 seconds |
+| Automatic retries | One per eligible flow |
+
+## Troubleshooting
+
+Standard console output reports service lifecycle events and recovery attempts. Detailed startup tracing is disabled by default.
+
+On Windows, fully exit poi and launch it from PowerShell (adjust the executable path if necessary):
 
 ```powershell
 $env:POI_DMM_REGION_REDIRECT_DEBUG = "1"
 & "$env:LOCALAPPDATA\Programs\poi\poi.exe"
 ```
 
-Look for `STARTUP_DESTINATION_RETAINED`, followed by `GAME_RECOVERY_STARTED` or `FALLBACK_RECOVERY_STARTED` if an eligible denial occurs. `RETRY_LIMIT_REACHED` indicates a second denial after the single retry. Debug output contains only predefined event categories. The earlier RC2/RC3 endpoint diagnostics and auth-bridge/return diagnostics have been removed. The environment flag is not persisted. Close poi and use `Remove-Item Env:POI_DMM_REGION_REDIRECT_DEBUG` to remove it before a normal launch. Do not share credentials, raw login URLs, cookies or authentication tokens.
+After troubleshooting, close poi and remove the environment variable before starting normally:
 
-## Limitations
+```powershell
+Remove-Item Env:POI_DMM_REGION_REDIRECT_DEBUG
+```
 
-A simulated event sequence does not prove live regional recovery. The plugin can only retry an eligible public destination; it cannot guarantee access. Unrecognized or unrelated navigation, expired context, ambiguous guest identity, genuine load failures and conflicting history may prevent recovery. The original initial-homepage heuristic is not proof of the user's intent in every case. Generic public-looking service paths cannot be guaranteed read-only; the original conservative validation remains. Native macOS/Linux acceptance testing has not been performed for this maintenance release.
+Useful diagnostic messages include `STARTUP_DESTINATION_RETAINED`, `GAME_RECOVERY_STARTED`, `FALLBACK_RECOVERY_STARTED` and `RETRY_LIMIT_REACHED`. The plugin logs predefined event categories rather than raw URLs or credentials.
+
+Report issues through [GitHub Issues](https://github.com/kevinkwokchuen/poi-plugin-dmm-region-redirect/issues). Include your poi and plugin versions, operating system and relevant sanitized diagnostic messages. Do not share credentials, cookies or authentication tokens.
+
+## Development
+
+Node.js 22 is recommended. From the repository directory:
+
+```sh
+npm test
+npm pack --dry-run
+```
+
+On Windows PowerShell, use `npm.cmd` if script execution policy prevents `npm` from running. Automated tests cover URL validation, navigation state and simulated webview events; they are not native Electron acceptance tests.
+
+## Changelog and license
+
+See [CHANGELOG.md](CHANGELOG.md) for release history.
+
+Released under the [MIT License](LICENSE).

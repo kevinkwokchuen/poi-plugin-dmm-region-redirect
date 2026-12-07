@@ -1,0 +1,4 @@
+{
+  "DMM Region Redirect": "DMM 重新導向",
+  "Retries the validated DMM destination after regional denial": "遇到 DMM 地區限制頁面時，嘗試重新存取已驗證的目標頁面。"
+}

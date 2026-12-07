@@ -1,5 +1,18 @@
 # Changelog
 
+## v1.1.2 — Localization and documentation
+
+### Added
+- Simplified Chinese, Traditional Chinese, Japanese and Korean localization.
+- Simplified Chinese README.
+
+### Changed
+- Simplified plugin descriptions.
+- Updated public documentation.
+
+### Compatibility
+- Navigation and recovery logic remains unchanged from v1.1.1.
+
 ## v1.1.1 — Post-login destination retention
 
 ### Fixed
@@ -8,7 +21,6 @@
 
 ### Compatibility
 - Preserves the v1.1.0 destination scope, retry limit and existing timeouts.
-- No additional runtime dependencies or changes to cookies, credentials or poi core.
 
 ## v1.1.0 — Destination-aware region recovery
 
@@ -21,11 +33,6 @@
 ### Fixed
 - Unrelated region-restricted DMM services incorrectly redirecting to KanColle.
 - Region-lock recovery failures during cold startup.
-
-### Compatibility
-- Tested with poi 12.0.1 and Electron 44 on Windows.
-- No additional runtime dependencies.
-- No changes to cookies, credentials or poi core.
 
 ## v1.0.2
 

@@ -1,0 +1,4 @@
+{
+  "DMM Region Redirect": "DMM リダイレクト",
+  "Retries the validated DMM destination after regional denial": "DMM の地域制限ページが表示された場合、検証済みの遷移先に再アクセスします。"
+}
