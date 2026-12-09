@@ -1,6 +1,6 @@
 {
   "name": "poi-plugin-dmm-region-redirect",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "description": "Destination-aware recovery from DMM region-lock navigation in poi's main game webview.",
   "main": "index.js",
   "keywords": [
@@ -30,7 +30,8 @@
     "README.md",
     "README.zh-CN.md",
     "CHANGELOG.md",
-    "LICENSE"
+    "LICENSE",
+    "coexistence/"
   ],
   "scripts": {
     "test": "node --test"
@@ -42,6 +43,7 @@
     "priority": 100,
     "apiVer": {
       "8.1.0-beta.4": "1.0.1"
-    }
+    },
+    "dmmAccountManagerCoexistence": 1
   }
 }
