@@ -1,4 +1,4 @@
-name: Region Redirect regression
+name: Region Redirect repository-local regression
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
@@ -15,5 +15,23 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm test
-      - run: npm pack --dry-run
+      # The full npm test command, including rr-adapter and paired-smoke,
+      # runs with the exact external fixtures in the private joint matrix.
+      - name: Repository-local regressions including the actual RR entrypoint
+        env:
+          SIMPLE_RR: ${{ github.workspace }}
+        run: >-
+          node --test
+          tests/compatibility.test.cjs
+          tests/continuity.test.cjs
+          tests/coexistence/contract.test.cjs
+          tests/destination.test.cjs
+          tests/entry-lifecycle.test.cjs
+          tests/localization.test.cjs
+          tests/logger.test.cjs
+          tests/package.test.cjs
+          tests/rr-entrypoint.test.cjs
+          tests/service.test.cjs
+          tests/startup-options.test.cjs
+      - name: Verify package dry run
+        run: npm pack --dry-run
